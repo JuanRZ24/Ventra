@@ -6,8 +6,8 @@ import jakarta.validation.constraints.NotNull;
 public record CompanyRequest(
         @NotBlank String name,
         @NotBlank String email,
-        @NotBlank String Password_hash,
-        @NotBlank String Address,
+        @NotBlank String password_hash,
+        @NotBlank String address,
         @NotNull  Long idPlan
 ) {
 

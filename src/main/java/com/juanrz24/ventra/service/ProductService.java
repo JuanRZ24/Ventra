@@ -1,9 +1,11 @@
 package com.juanrz24.ventra.service;
 
 
+import com.juanrz24.ventra.dto.request.ProductRequest;
 import com.juanrz24.ventra.dto.response.ProductResponse;
 import com.juanrz24.ventra.model.Product;
 import com.juanrz24.ventra.repository.ProductRepository;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 
 
@@ -25,6 +27,8 @@ public class ProductService {
         return repo.findAll().stream().map(ProductResponse::from).toList();
 
     }
+
+
 
 
 }
