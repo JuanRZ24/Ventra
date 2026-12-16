@@ -14,7 +14,7 @@ public class Stock {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    private Long id;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_product")
     private Product product;
@@ -22,7 +22,7 @@ public class Stock {
     @JoinColumn(name = "id_branch")
     private Branch branch;
 
-    private Integer Quantity;
+    private Integer quantity;
 
     private Integer minimum;
 
@@ -31,7 +31,7 @@ public class Stock {
     public Stock (Product product, Branch branch, Integer quantity, Integer minimum){
         this.product = product;
         this.branch = branch;
-        this.Quantity = quantity;
+        this.quantity = quantity;
         this.minimum = minimum;
     }
 

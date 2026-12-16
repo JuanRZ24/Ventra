@@ -13,24 +13,24 @@ public class Branch {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long IdBranch;
+    private Long idBranch;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_company")
     private Company company;
 
-    private String Address;
+    private String address;
 
-    private String Phone;
+    private String phone;
 
-    private String Name;
+    private String name;
 
     protected Branch() {}
 
     public Branch(Company company, String address, String phone, String name){
         this.company = company;
-        this.Address = address;
-        this.Phone = phone;
-        this.Name = name;
+        this.address = address;
+        this.phone = phone;
+        this.name = name;
     }
 
 

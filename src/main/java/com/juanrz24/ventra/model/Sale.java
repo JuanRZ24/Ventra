@@ -20,7 +20,7 @@ public class Sale {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long IdSale;
+    private Long idSale;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_customer")
@@ -30,9 +30,9 @@ public class Sale {
     @JoinColumn(name = "id_branch")
     private Branch branch;
 
-    private BigDecimal Total;
+    private BigDecimal total;
 
-    private LocalDate Date;
+    private LocalDate date;
 
     private Integer saleNumber;
 
@@ -47,8 +47,8 @@ public class Sale {
     public Sale(Customer customer, Branch branch, BigDecimal total, LocalDate date){
         this.customer = customer;
         this.branch = branch;
-        this.Total = total;
-        this.Date = date;
+        this.total = total;
+        this.date = date;
     }
 
 

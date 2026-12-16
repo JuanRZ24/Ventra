@@ -15,25 +15,25 @@ public class SaleItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long IdSaleItem;
+    private Long idSaleItem;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_sale")
     private Sale sale;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_product")
     private Product product;
-    private Integer Quantity;
-    private BigDecimal UnitPrice;
-    private BigDecimal Subtotal;
+    private Integer quantity;
+    private BigDecimal unitPrice;
+    private BigDecimal subTotal;
 
     protected SaleItem() {}
 
     public SaleItem(Sale sale, Product product, Integer quantity, BigDecimal unitPrice, BigDecimal subtotal){
         this.sale = sale;
         this.product = product;
-        this.Quantity = quantity;
-        this.UnitPrice = unitPrice;
-        this.Subtotal = subtotal;
+        this.quantity = quantity;
+        this.unitPrice = unitPrice;
+        this.subTotal = subtotal;
     }
 }
 

@@ -13,25 +13,25 @@ public class Company {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long IdCompany;
+    private Long idCompany;
 
-    private String Name;
+    private String name;
 
-    private String Email;
+    private String email;
 
-    private String Password_hash;
+    private String password_hash;
 
-    private String Address;
+    private String address;
 
-    private Long IdPlan;
+    private Long idPlan;
 
     protected Company() {}
 
     public Company (String name, String email, String password_hash, String address){
-        this.Name = name;
-        this.Email = email;
-        this.Password_hash = password_hash;
-        this.Address = address;
+        this.name = name;
+        this.email = email;
+        this.password_hash = password_hash;
+        this.address = address;
     }
 
 

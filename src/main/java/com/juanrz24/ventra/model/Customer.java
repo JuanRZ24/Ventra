@@ -13,22 +13,22 @@ public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long IdCustomer;
+    private Long idCustomer;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_company")
     private Company company;
-    private String Name;
-    private String Email;
-    private String Phone;
-    private String Address;
+    private String name;
+    private String email;
+    private String phone;
+    private String address;
 
     protected Customer() {}
 
     public Customer(Company company, String name, String email, String phone, String address){
         this.company = company;
-        this.Name = name;
-        this.Email = email;
-        this.Phone = phone;
-        this.Address = address;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.address = address;
     }
 }

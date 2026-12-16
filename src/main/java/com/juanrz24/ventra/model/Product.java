@@ -17,27 +17,27 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long IdProduct;
+    private Long idProduct;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_company")
     private Company company;
 
     private String sku;
 
-    private String Name;
+    private String name;
 
-    private String Description;
+    private String description;
 
-    private BigDecimal Price;
+    private BigDecimal price;
 
     protected Product(){}
 
     public Product(Company company,String sku, String name, String description, BigDecimal price){
         this.company = company;
         this.sku = sku;
-        this.Name = name;
-        this.Description = description;
-        this.Price = price;
+        this.name = name;
+        this.description = description;
+        this.price = price;
     }
 
 
