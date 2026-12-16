@@ -3,7 +3,8 @@ package com.juanrz24.ventra.service;
 
 import com.juanrz24.ventra.dto.request.ProductRequest;
 import com.juanrz24.ventra.dto.response.ProductResponse;
-
+import com.juanrz24.ventra.exception.DuplicateSkuException;
+import com.juanrz24.ventra.model.Company;
 import com.juanrz24.ventra.model.Product;
 import com.juanrz24.ventra.repository.CompanyRepository;
 import com.juanrz24.ventra.repository.ProductRepository;
@@ -37,7 +38,12 @@ public class ProductService {
     }
     @Transactional
     public ProductResponse save(ProductRequest req){
-        Product product = new Product(comp.getReferenceById(COMPANY_ID), req.sku(),req.name(),req.description(),req.price());
+       Company  company = comp.getReferenceById(COMPANY_ID);
+        if (repo.existsBySkuAndCompany(req.sku(), company)){
+            throw new DuplicateSkuException(req.sku());
+        }
+        Product product = new Product(company, req.sku(),req.name(),req.description(),req.price());
+
         Product saved = repo.save(product);
         return ProductResponse.from(saved);
 
